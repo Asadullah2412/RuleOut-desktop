@@ -11,14 +11,14 @@ class Homepage extends StatefulWidget {
 }
 
 class _HomepageState extends State<Homepage> {
-  bool isLoading = false;
-  String output = "Tap the button to download Qwen and run the inference";
+  bool _isLoading = false;
+  String _output = "Tap the button to download Qwen and run the inference";
   TextEditingController userInput = TextEditingController();
 
   Future<void> chat(String userText) async {
     setState(() {
-      isLoading = true;
-      output = 'Thinking 🤔';
+      _isLoading = true;
+      _output = 'Thinking 🤔';
     });
 
     try {
@@ -37,14 +37,14 @@ class _HomepageState extends State<Homepage> {
         await chat.addQueryChunk(Message.text(text: userText, isUser: true));
         final response = await chat.generateChatResponse();
 
-        setState(() => output += response.toString());
+        setState(() => _output += response.toString());
       } finally {
         // await chat.close();
       }
     } catch (e) {
-      setState(() => output = 'Error: $e');
+      setState(() => _output = 'Error: $e');
     } finally {
-      setState(() => isLoading = false);
+      setState(() => _isLoading = false);
     }
   }
 
@@ -79,7 +79,7 @@ class _HomepageState extends State<Homepage> {
             const SizedBox(height: 16),
 
             Expanded(
-              child: SingleChildScrollView(child: SelectableText(output)),
+              child: SingleChildScrollView(child: SelectableText(_output)),
             ),
           ],
         ),
