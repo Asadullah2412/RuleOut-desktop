@@ -22,9 +22,9 @@ class _HomepageState extends State<Homepage> {
     });
 
     try {
-      await FlutterEdgeAi.initialize(
-        inferenceEngines: const [LiteRtLmEngine()],
-      );
+      // await FlutterEdgeAi.initialize(
+      //   inferenceEngines: const [LiteRtLmEngine()],
+      // );
 
       final model = await FlutterEdgeAi.getActiveModel(
         preferredBackend: PreferredBackend.cpu,
@@ -70,7 +70,7 @@ class _HomepageState extends State<Homepage> {
                   icon: const Icon(Icons.send),
                   onPressed: () {
                     print(userInput.text);
-                    chat(userInput.text);
+                    chat(userInput.text.trim());
                   },
                 ),
               ),

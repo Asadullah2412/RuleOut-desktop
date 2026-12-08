@@ -1,9 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:ruleout_app/home_page.dart';
+import 'package:ruleout_app/pages/chat_page.dart';
+// import 'package:ruleout_app/home_page.dart';
 import 'package:flutter_edge_ai/flutter_edge_ai.dart';
 import 'package:flutter_edge_ai_litertlm/flutter_edge_ai_litertlm.dart';
 
-void main() async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await FlutterEdgeAi.initialize(inferenceEngines: const [LiteRtLmEngine()]);
 
@@ -23,8 +24,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'RuleOut',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: Homepage(),
+      theme: ThemeData(colorSchemeSeed: Colors.indigo),
+      // home: Homepage(), // before
+      home: ChatPage(), // after
     );
   }
 }

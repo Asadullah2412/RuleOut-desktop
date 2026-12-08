@@ -19,7 +19,7 @@ windows
 .metadata
 analysis_options.yaml
 pubspec.lock
-
+lib/backend/chroma_db
 # IntelliJ related
 *.iml
 *.ipr
