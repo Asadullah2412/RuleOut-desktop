@@ -16,3 +16,10 @@ def retriever(request:RetrieverRequest):
     # print(results) #debug⚠️⚠️⚠️⚠️
 
     return results
+
+@retriever_router.get('/greet')
+def greet():
+    
+    # print(results) #debug⚠️⚠️⚠️⚠️
+    result = {'message' : "hello from the server"}
+    return result

@@ -3,6 +3,7 @@ import 'package:ruleout_app/pages/chat_page.dart';
 // import 'package:ruleout_app/home_page.dart';
 import 'package:flutter_edge_ai/flutter_edge_ai.dart';
 import 'package:flutter_edge_ai_litertlm/flutter_edge_ai_litertlm.dart';
+import 'package:ruleout_app/pages/home_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

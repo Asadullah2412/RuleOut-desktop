@@ -16,6 +16,8 @@ linux
 macos
 test
 windows
+lib/chroma_db
+lib/backend/chroma_db
 .metadata
 analysis_options.yaml
 pubspec.lock
