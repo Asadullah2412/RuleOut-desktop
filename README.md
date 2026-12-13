@@ -151,7 +151,7 @@ RuleOut-Desktop/
 
 *Illustrative target structure; adjust paths to match the actual repository.*
 
-## Development Roadmap
+<!-- ## Development Roadmap
 
 - [x] Flutter desktop application foundation
 - [x] FastAPI backend foundation
@@ -166,7 +166,7 @@ RuleOut-Desktop/
 - [ ] Structured clinical response generation
 - [ ] Local model customization and fine-tuning workflow
 - [ ] Desktop packaging and installation
-- [ ] Clinical validation and pediatrician feedback
+- [ ] Clinical validation and pediatrician feedback -->
 
 ## Clinical Safety
 
