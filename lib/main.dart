@@ -5,14 +5,15 @@ import 'package:flutter_edge_ai/flutter_edge_ai.dart';
 import 'package:flutter_edge_ai_litertlm/flutter_edge_ai_litertlm.dart';
 import 'package:ruleout_app/pages/home_page.dart';
 
+const String modelUrl = 'https://huggingface.co';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await FlutterEdgeAi.initialize(inferenceEngines: const [LiteRtLmEngine()]);
 
   // await FlutterEdgeAi.installModel(
-  //   modelType: ModelType.qwen3,
+  //   modelType: ModelType.gemma4, // check this
   //   fileType: ModelFileType.litertlm,
-  // ).fromNetwork('https://huggingface.co').install();
+  // ).fromNetwork(modelUrl).install();
 
   runApp(const MyApp());
 }

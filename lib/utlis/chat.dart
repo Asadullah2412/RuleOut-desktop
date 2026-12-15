@@ -9,7 +9,7 @@ Future<void> chat() async {
 
   // installing model [downloads for first time and cached or later use]
   await FlutterEdgeAi.installModel(
-    modelType: ModelType.qwen3,
+    modelType: ModelType.gemma4, // check this
     fileType: ModelFileType.litertlm,
   ).fromNetwork(modelUrl).install();
 

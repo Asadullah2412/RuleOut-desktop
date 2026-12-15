@@ -48,6 +48,7 @@ class _ChatPageState extends State<ChatPage> {
       // get the model/inference
       final inference = await FlutterEdgeAi.getActiveModel(
         preferredBackend: PreferredBackend.cpu,
+        maxTokens: 4096,
       );
 
       if (!mounted) {
@@ -56,9 +57,21 @@ class _ChatPageState extends State<ChatPage> {
       }
 
       final chat = await inference.openChat(
-        tools: const [retrieveDocsTool],
+        tools: const [retrieveDoc],
+        enableThinking: true,
+        maxOutputTokens: 512,
+
+        toolChoice: ToolChoice.auto,
+        supportsFunctionCalls: true,
         systemInstruction:
-            'You are **RuleOut**, an AI Pediatric Clinical Intelligence Assistant for licensed healthcare professionals',
+            'You are RuleOut, an AI Pediatric Clinical Intelligence Assistant '
+            'for licensed healthcare professionals. '
+            'Use retrieveDoc when clinical evidence is needed. '
+            'After receiving tool results, carefully examine the retrieved evidence '
+            'and generate a final, structured clinical response. '
+            'Do not simply repeat tool outputs or return raw JSON. '
+            'If the retrieved evidence is insufficient, explicitly state the limitation. '
+            'Never invent clinical evidence or references.',
       );
 
       if (!mounted) {
@@ -117,21 +130,38 @@ class _ChatPageState extends State<ChatPage> {
       final again = await _generate(chat);
       if (again.isEmpty) return;
 
-      for (final call in again) {
+      for (final call in calls) {
+        final result = await _run(call);
+
         if (mounted) {
           setState(() {
             _turns.add(_Turn(_describeCall(call), kind: _TurnKind.toolCall));
           });
         }
+        // feed back the result to model
         await chat.addQueryChunk(
-          Message.toolResponse(
-            toolName: call.name,
-            response: const {
-              'status': 'not run — this app runs one round of tool calls',
-            },
-          ),
+          Message.toolResponse(toolName: call.name, response: result),
         );
       }
+      await _generate(chat);
+      // ⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️
+      // for (final call in again) {
+      //   if (mounted) {
+      //     setState(() {
+      //       _turns.add(_Turn(_describeCall(call), kind: _TurnKind.toolCall));
+      //     });
+      //   }
+      //   await chat.addQueryChunk(
+      //     Message.toolResponse(
+      //       toolName: call.name,
+      //       response: const {
+      //         'status': 'not run — this app runs one round of tool calls',
+      //       },
+      //     ),
+      //   );
+      // }
+
+      //
       if (mounted) {
         setState(() {
           _notice =
@@ -165,9 +195,11 @@ class _ChatPageState extends State<ChatPage> {
         _turns.add(const _Turn("", kind: _TurnKind.model));
       });
       final at = _turns.length - 1;
+      debugPrint('[AGENT] Starting generation');
       await for (final chunk in chat.generateChatResponseAsync()) {
         switch (chunk) {
           case TextResponse(:final token):
+            debugPrint('[AGENT TEXT] $token');
             buffer.write(token);
             if (mounted) {
               setState(() {
@@ -177,8 +209,10 @@ class _ChatPageState extends State<ChatPage> {
           case FunctionCallResponse():
             pending.add(chunk);
           case ParallelFunctionCallResponse(:final calls):
+            debugPrint('[AGENT TOOLS] ${calls.length}');
             pending.addAll(calls);
           case ThinkingResponse():
+            debugPrint('[AGENT THINKING]');
             break;
         }
       }
@@ -191,14 +225,10 @@ class _ChatPageState extends State<ChatPage> {
     return pending;
   }
 
-  // Map<String, dynamic> _run(FunctionCallResponse call) => switch (call.name) {
-  //   'multiply' => fetchDocuments(call.args),
-  //   _ => {'error': 'This app has no tool named "${call.name}".'},
-  // };
   // ⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️
   Future<Map<String, dynamic>> _run(FunctionCallResponse call) async =>
       switch (call.name) {
-        'multiply' => await _handleFetchDocuments(call.args),
+        'retrieveDoc' => await _handleFetchDocuments(call.args),
         _ => {'error': 'This app has no tool named "${call.name}".'},
       };
 

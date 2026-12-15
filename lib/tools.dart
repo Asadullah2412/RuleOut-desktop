@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter_edge_ai/flutter_edge_ai.dart';
 import 'package:http/http.dart' as http;
 
-const retrieveDocsTool = Tool(
+const retrieveDoc = Tool(
   name: 'retrieveDoc',
   description:
       "Searches for the keywords and returns the top 3 (default 3) matching documents with metadata.",
@@ -12,7 +12,7 @@ const retrieveDocsTool = Tool(
     'properties': {
       'KeyWords': {"type": "string", "description": "Query or the keywords"},
     },
-    "required": ['keyWords'],
+    "required": ['KeyWords'],
   },
 );
 
@@ -34,8 +34,8 @@ Future<({String message, String? error})> fetchDocuments(String query) async {
     if (response.statusCode == 200) {
       final Map<String, dynamic> decodedJson = json.decode(response.body);
       message = decodedJson.toString();
-      print("From the server ⚠️⚠️⚠️⚠️");
-      print(decodedJson);
+      // print("From the server ⚠️⚠️⚠️⚠️");
+      // print(decodedJson);
     } else {
       _errorMessage = "API failed due to ${response.statusCode}";
     }
